@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Involvve — First Serve · June 21</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Forest Dark Design System ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:dark;
+  --bg:#0A1A12;
+  --surface:#0F2118;
+  --surface2:#142B1E;
+  --border:#1E3D2B;
+  --brand:#2D6A4F;
+  --accent:#52B788;
+  --accent-dim:rgba(82,183,136,0.12);
+  --open:#4ADE80;
+  --cream:#F2EDE4;
+  --dark:#0A0D0A;
+  --text:#F0FAF3;
+  --muted:#6B9E80;
+  --light:#3D6B50;
+  --amber:#F59E0B;
+  --radius:10px;
+  --radius-sm:7px;
+  --font:'Chakra Petch',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:48px}
+
+/* ── CHECKER ── */
+.checker{
+  background-color:var(--accent);
+  background-image:
+    linear-gradient(45deg,var(--dark) 25%,transparent 25%),
+    linear-gradient(-45deg,var(--dark) 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,var(--dark) 75%),
+    linear-gradient(-45deg,transparent 75%,var(--dark) 75%);
+  background-size:12px 12px;
+  background-position:0 0,0 6px,6px -6px,-6px 0;
+}
+
+/* ── HEADER ── */
+.header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-checker{height:6px}
+.header-inner{padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.h-logo-wrap{display:flex;align-items:center;gap:14px}
+.h-logo svg{height:30px;width:auto;display:block}
+.h-divider{width:1px;height:30px;background:var(--border)}
+.h-title{font-size:0.82rem;font-weight:700;color:var(--text);letter-spacing:.01em;line-height:1.2}
+.h-sub{font-size:0.64rem;color:var(--muted);margin-top:2px}
+.h-stat{text-align:right;font-size:0.68rem;color:var(--muted);line-height:1.6}
+
+/* ── NAV ── */
+.nav{display:flex;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-btn{
+  flex:1;padding:12px 4px;font-family:var(--font);font-size:0.76rem;font-weight:600;
+  color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;
+  cursor:pointer;transition:all .15s;letter-spacing:.01em
+}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── PAGE ── */
+.page{padding:16px;max-width:600px;margin:0 auto}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card-title{font-size:0.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--text)}
+
+/* ── FORM ── */
+input,textarea{
+  background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px 14px;color:var(--text);font-size:0.86rem;font-family:var(--font);
+  width:100%;outline:none;transition:border-color .15s
+}
+input::placeholder,textarea::placeholder{color:var(--light)}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:90px}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:10px 16px;border-radius:var(--radius-sm);border:1.5px solid transparent;
+  font-family:var(--font);font-size:0.82rem;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;justify-content:center
+}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.38;cursor:default}
+.btn-brand{background:var(--brand);color:var(--text);border-color:var(--brand)}
+.btn-accent{background:var(--accent);color:var(--dark);border-color:var(--accent);font-weight:700}
+.btn-ghost{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.btn-full{width:100%}
+.btn-row{display:flex;gap:8px;margin-top:10px}
+
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{
+  background:var(--surface2);border:1px solid var(--border);border-radius:20px;
+  padding:5px 10px 5px 13px;font-family:var(--font);font-size:0.76rem;
+  display:flex;align-items:center;gap:5px;color:var(--text)
+}
+.chip-x{background:none;border:none;color:var(--light);cursor:pointer;font-size:1rem;line-height:1;padding:0;transition:color .1s}
+.chip-x:hover{color:#ef4444}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent);color:var(--dark);border-radius:8px;
+  min-width:20px;height:20px;padding:0 6px;font-size:0.66rem;font-weight:700
+}
+
+/* ── TABLE CARDS ── */
+.tables-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.t-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:14px;min-height:120px;transition:border-color .15s,box-shadow .15s;position:relative;overflow:hidden
+}
+.t-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border);transition:background .15s}
+.t-card.occupied{border-color:var(--accent);cursor:pointer}
+.t-card.occupied::before{background:var(--accent)}
+.t-card.occupied:hover{box-shadow:0 0 0 3px rgba(82,183,136,.18)}
+.t-label{font-size:0.6rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.t-player{font-size:0.86rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-vs{font-size:0.6rem;color:var(--light);margin:4px 0}
+.t-score{font-size:0.7rem;color:var(--amber);font-weight:600;margin:7px 0 4px}
+.t-hint{font-size:0.64rem;color:var(--accent);font-weight:600}
+.t-empty{display:flex;align-items:center;justify-content:center;height:78px;color:var(--light);font-size:0.78rem}
+
+/* ── QUEUE ── */
+.q-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;background:var(--surface2);border-radius:var(--radius-sm);
+  margin-bottom:8px;border:1px solid var(--border)
+}
+.q-names{font-size:0.82rem;font-weight:500;color:var(--text)}
+.q-names .vs{color:var(--light)}
+.q-round{font-size:0.64rem;color:var(--muted);margin-top:2px}
+.q-num{font-size:0.62rem;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:2px 7px;letter-spacing:.03em}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(10,26,18,.85);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.modal{background:var(--surface);border-radius:14px;padding:24px;width:100%;max-width:420px;border:1px solid var(--border);overflow:hidden}
+.modal-checker{height:4px;margin:-24px -24px 20px;border-radius:0}
+.m-title{font-size:0.96rem;font-weight:700;margin-bottom:2px;color:var(--text);letter-spacing:.01em}
+.m-sub{font-size:0.7rem;color:var(--muted);margin-bottom:18px}
+.g-block{margin-bottom:16px}
+.g-label{font-size:0.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.g-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-btn{
+  padding:14px 8px;border-radius:9px;border:1.5px solid var(--border);
+  background:var(--surface2);color:var(--text);font-family:var(--font);font-size:0.82rem;font-weight:600;
+  cursor:pointer;text-align:center;transition:all .15s;word-break:break-word;line-height:1.3
+}
+.g-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-dim)}
+.g-btn.won{background:rgba(74,222,128,.1);border-color:var(--open);color:var(--open)}
+.g-btn.lost{opacity:.35;background:var(--surface2)}
+.g-btn:disabled{cursor:default}
+.win-banner{background:rgba(74,222,128,.08);border:1.5px solid rgba(74,222,128,.3);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;display:none}
+.win-label{font-size:0.62rem;color:var(--open);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.win-name{font-size:1rem;font-weight:700;color:var(--open)}
+
+/* ── BRACKET ── */
+.b-wrap{overflow-x:auto;padding-bottom:12px}
+.b-inner{display:flex;gap:0;width:max-content;padding:4px 2px}
+.b-col{min-width:130px}
+.b-rname{font-size:0.58rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;text-align:center;padding:6px 4px 9px}
+.b-match{background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;margin:3px 4px;padding:9px 10px;font-size:0.73rem;min-height:54px}
+.b-match.active{border-color:var(--accent);background:var(--accent-dim)}
+.b-match.done{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.06)}
+.b-match.bye{opacity:.35}
+.b-p{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-p.win{color:var(--open);font-weight:700}
+.b-p.tbd{color:var(--light);font-style:italic}
+
+/* ── RESULTS ── */
+.r-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.r-winner{font-weight:700;font-size:0.86rem;color:var(--text)}
+.r-loser{color:var(--muted);font-size:0.78rem;margin-top:1px}
+.r-meta{margin-left:auto;text-align:right;flex-shrink:0}
+.r-score{font-size:0.72rem;color:var(--accent);font-weight:700}
+.r-round{font-size:0.62rem;color:var(--muted)}
+
+/* ── CHAMPION ── */
+.champ{text-align:center;padding:28px 16px 20px}
+.champ-trophy{font-size:3.2rem;display:block;margin-bottom:12px}
+.champ-name{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.champ-sub{color:var(--muted);font-size:0.78rem;margin-top:6px}
+.champ-divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+
+/* ── UTILS ── */
+.hidden{display:none!important}
+.divider{border:none;border-top:1px solid var(--border);margin:12px 0}
+.mt8{margin-top:8px}
+.empty-state{color:var(--muted);font-size:0.8rem;padding:6px 0}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-checker checker"></div>
+  <div class="header-inner">
+    <div class="h-logo-wrap">
+      <div class="h-logo">
+        <!-- involvve-logo-light.svg — white marks on dark bg -->
+        <svg width="531" height="251" viewBox="-4 -4 531 251" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M93.9928 0.5C120.507 0.5 141.993 21.7713 141.993 48C141.993 74.2287 120.507 95.5 93.9928 95.5C67.4782 95.5 45.9928 74.2287 45.9928 48C45.9928 21.7713 67.4782 0.5 93.9928 0.5Z" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <path d="M261.993 0.5C288.507 0.5 309.993 21.7713 309.993 48C309.993 74.2287 288.507 95.5 261.993 95.5C235.478 95.5 213.993 74.2287 213.993 48C213.993 21.7713 235.478 0.5 261.993 0.5Z" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <path d="M425.993 0.5C452.507 0.5 473.993 21.7713 473.993 48C473.993 74.2287 452.507 95.5 425.993 95.5C399.478 95.5 377.993 74.2287 377.993 48C377.993 21.7713 399.478 0.5 425.993 0.5Z" fill="#FFFFFF" stroke="#FFFFFF"/>
+          <path d="M23.4928 217C23.4928 217 51.7792 139.148 95.9928 135.5C140.206 131.852 136.008 218.23 181.493 217C226.977 215.771 216.543 137.663 262.493 135.5C308.442 133.337 305.468 219.025 351.493 217C397.518 214.975 390.245 131.008 432.993 135.5C475.741 139.992 498.993 217 498.993 217" stroke="#FFFFFF" stroke-width="50" fill="none"/>
+        </svg>
+      </div>
+      <div class="h-divider"></div>
+      <div>
+        <div class="h-title">First Serve</div>
+        <div class="h-sub" id="hSub">June 21, 2026 · TopShots · 4 Tables · Singles · Best of 3</div>
+      </div>
+    </div>
+    <div class="h-stat" id="hStat"></div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav class="nav hidden" id="nav">
+  <button class="nav-btn active" data-tab="tables">Tables</button>
+  <button class="nav-btn" data-tab="bracket">Bracket</button>
+  <button class="nav-btn" data-tab="results">Results</button>
+</nav>
+
+<!-- ── PAGES ── -->
+<div class="page">
+
+  <!-- SETUP -->
+  <section id="pg-setup">
+    <div class="card">
+      <div class="card-title">
+        Who's playing?
+        <span class="badge hidden" id="playerCount">0</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="nameInput" placeholder="Name…" style="flex:1">
+        <button class="btn btn-brand" id="addBtn">Add</button>
+      </div>
+      <hr class="divider">
+      <div style="color:var(--muted);font-size:0.72rem;margin-bottom:8px">Or paste the full list at once:</div>
+      <textarea id="bulkInput" placeholder="One name per line…"></textarea>
+      <button class="btn btn-ghost btn-full mt8" id="bulkBtn">Add All</button>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ready?</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <label for="tableCount" style="font-size:0.8rem;color:var(--text);font-weight:600;flex:1">Tables running today</label>
+        <input type="number" id="tableCount" value="4" min="1" max="20" style="max-width:76px;text-align:center;flex:none">
+      </div>
+      <div style="color:var(--muted);font-size:0.8rem;margin-bottom:14px;line-height:1.55">
+        Seeding is randomized. Players with byes skip straight to round 2 — normal for this group size. Get everyone checked in, then generate.
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" style="flex:1" id="shuffleBtn">🔀 Reshuffle</button>
+        <button class="btn btn-accent" style="flex:2" id="startBtn">Let's go →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLES -->
+  <section id="pg-tables" class="hidden">
+    <div class="tables-grid" id="tablesGrid"></div>
+    <div class="card">
+      <div class="card-title">
+        Up Next
+        <span class="badge" id="queueBadge">0</span>
+      </div>
+      <div id="queueList"></div>
+    </div>
+  </section>
+
+  <!-- BRACKET -->
+  <section id="pg-bracket" class="hidden">
+    <div class="b-wrap">
+      <div class="b-inner" id="bracketInner"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="pg-results" class="hidden">
+    <div id="champBanner"></div>
+    <div id="resultsList"></div>
+  </section>
+
+</div>
+
+<!-- ── SCORE MODAL ── -->
+<div class="overlay hidden" id="overlay">
+  <div class="modal">
+    <div class="modal-checker checker"></div>
+    <div class="m-title" id="mTitle">Match</div>
+    <div class="m-sub" id="mSub"></div>
+    <div id="mGames"></div>
+    <div class="win-banner" id="mBanner">
+      <div class="win-label">Winner</div>
+      <div class="win-name" id="mWinner"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" style="flex:1" id="mCancel">Cancel</button>
+      <button class="btn btn-accent" style="flex:2" id="mConfirm" disabled>Lock it in →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let players       = [];
+let rounds        = [];
+let numTables     = 4;
+let tables        = {1:null,2:null,3:null,4:null};
+let completed     = [];
+let phase         = 'setup';
+let activeMatchId = null;
+let gameResults   = [null,null,null,null,null];
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+function esc(s){
+  return String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function nextPow2(n){ let p=1; while(p<n) p*=2; return p; }
+function getMatch(id){ for(const r of rounds) for(const m of r) if(m.id===id) return m; return null; }
+function getByStatus(s){ const a=[]; for(const r of rounds) for(const m of r) if(m.status===s) a.push(m); return a; }
+
+function getRoundName(roundIdx){
+  const fromEnd = rounds.length - 1 - roundIdx;
+  if(fromEnd===0) return 'Final';
+  if(fromEnd===1) return 'Semifinal';
+  if(fromEnd===2) return 'Quarterfinal';
+  const n = (rounds[roundIdx]||[]).length;
+  return 'Round of ' + (n*2);
+}
+
+function getBestOf(roundIdx){
+  const rn=getRoundName(roundIdx);
+  return (rn==='Final'||rn==='Semifinal') ? 5 : 3;
+}
+
+// ══════════════════════════════════════════
+// PLAYERS
+// ══════════════════════════════════════════
+function addPlayer(name){
+  name = name.trim();
+  if(!name) return false;
+  if(players.includes(name)){ alert('"'+name+'" is already on the list.'); return false; }
+  players.push(name);
+  return true;
+}
+
+function removePlayer(name){
+  players = players.filter(p=>p!==name);
+  renderChips();
+}
+
+function shuffle(){
+  for(let i=players.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [players[i],players[j]]=[players[j],players[i]];
+  }
+  renderChips();
+}
+
+function renderChips(){
+  const el  = document.getElementById('chips');
+  const bdg = document.getElementById('playerCount');
+  if(players.length){ bdg.textContent=players.length; bdg.classList.remove('hidden'); }
+  else bdg.classList.add('hidden');
+  el.innerHTML = players.map(p=>
+    '<div class="chip">'+esc(p)+
+    '<button class="chip-x" data-remove="'+esc(p)+'" title="Remove">×</button></div>'
+  ).join('');
+}
+
+// ══════════════════════════════════════════
+// BRACKET
+// ══════════════════════════════════════════
+function buildBracket(){
+  const n    = players.length;
+  const size = nextPow2(n);
+  const slots = [...players, ...Array(size-n).fill(null)];
+
+  const r0=[];
+  for(let i=0;i<size/2;i++){
+    const p1=slots[i], p2=slots[size-1-i];
+    const isBye=!p1||!p2;
+    r0.push({
+      id:'r0_'+i, roundIdx:0, matchIdx:i,
+      p1:p1||'—', p2:p2||'—',
+      p1Wins:0, p2Wins:0, games:[null,null,null,null,null],
+      winner:isBye?(p1||p2):null,
+      isBye, status:isBye?'bye':'pending',
+      tableNum:null, feeder1:null, feeder2:null
+    });
+  }
+  rounds=[r0];
+
+  let prev=r0;
+  while(prev.length>1){
+    const rIdx=rounds.length, next=[];
+    for(let i=0;i<prev.length;i+=2){
+      const f1=prev[i], f2=prev[i+1];
+      const p1=f1.winner, p2=f2.winner;
+      next.push({
+        id:'r'+rIdx+'_'+next.length, roundIdx:rIdx, matchIdx:next.length,
+        p1:p1||'TBD', p2:p2||'TBD',
+        p1Wins:0, p2Wins:0, games:[null,null,null,null,null],
+        winner:null, isBye:false,
+        status:(p1&&p2)?'pending':'waiting',
+        tableNum:null, feeder1:f1.id, feeder2:f2.id
+      });
+    }
+    rounds.push(next);
+    prev=next;
+  }
+}
+
+function propagateWinner(m){
+  const rIdx=m.roundIdx+1;
+  if(rIdx>=rounds.length) return;
+  for(const next of rounds[rIdx]){
+    if(next.feeder1===m.id) next.p1=m.winner;
+    if(next.feeder2===m.id) next.p2=m.winner;
+    if(next.status==='waiting' && next.p1!=='TBD' && next.p2!=='TBD')
+      next.status='pending';
+  }
+}
+
+function assignTables(){
+  const pending=getByStatus('pending');
+  let pi=0;
+  for(let t=1;t<=numTables;t++){
+    if(!tables[t] && pi<pending.length){
+      const m=pending[pi++];
+      tables[t]=m.id; m.status='active'; m.tableNum=t;
+    }
+  }
+}
+
+// ══════════════════════════════════════════
+// START
+// ══════════════════════════════════════════
+function startTournament(){
+  if(players.length<2){ alert('Add at least 2 players to continue.'); return; }
+  const tcInput=parseInt(document.getElementById('tableCount').value,10);
+  numTables=(isNaN(tcInput)||tcInput<1)?1:tcInput;
+  shuffle();
+  buildBracket();
+  tables={};
+  for(let t=1;t<=numTables;t++) tables[t]=null;
+  completed=[];
+  phase='tournament';
+  assignTables();
+  document.getElementById('pg-setup').classList.add('hidden');
+  document.getElementById('nav').classList.remove('hidden');
+  showTab('tables');
+}
+
+// ══════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════
+function renderAll(){
+  renderHeader();
+  renderTables();
+  renderBracket();
+  renderResults();
+}
+
+function renderHeader(){
+  const el=document.getElementById('hStat');
+  const sub=document.getElementById('hSub');
+  sub.textContent='June 21, 2026 · TopShots · '+numTables+' Table'+(numTables===1?'':'s')+' · Singles · Bo3 (Bo5 Semis/Final)';
+  if(phase==='setup'){ el.textContent=''; return; }
+  const totalM=rounds.reduce((a,r)=>a+r.filter(m=>!m.isBye).length,0);
+  el.innerHTML=players.length+' players<br>'+completed.length+'/'+totalM+' done';
+}
+
+function renderTables(){
+  const grid=document.getElementById('tablesGrid');
+  let html='';
+  for(let t=1;t<=numTables;t++){
+    const mid=tables[t];
+    const m=mid?getMatch(mid):null;
+    if(!m){
+      html+='<div class="t-card"><div class="t-label">Table '+t+'</div><div class="t-empty">Free</div></div>';
+    } else {
+      const rn=getRoundName(m.roundIdx);
+      const gs=m.games.map((g,i)=>g?'G'+(i+1)+': '+(g==='p1'?esc(m.p1):esc(m.p2)):'').filter(Boolean).join(' · ');
+      html+='<div class="t-card occupied" data-open="'+m.id+'">'
+        +'<div class="t-label">Table '+t+' · '+rn+'</div>'
+        +'<div class="t-player">'+esc(m.p1)+'</div>'
+        +'<div class="t-vs">vs</div>'
+        +'<div class="t-player">'+esc(m.p2)+'</div>'
+        +(gs?'<div class="t-score">'+gs+'</div>':'')
+        +'<div class="t-hint">Report score →</div>'
+        +'</div>';
+    }
+  }
+  grid.innerHTML=html;
+
+  const pending=getByStatus('pending');
+  document.getElementById('queueBadge').textContent=pending.length;
+  const ql=document.getElementById('queueList');
+  if(!pending.length){
+    const active=getByStatus('active');
+    ql.innerHTML='<div class="empty-state">'
+      +(active.length>0
+        ? active.length+' match'+(active.length>1?'es':'')+' in progress. Queue updates as tables free up.'
+        : 'All matches done.')
+      +'</div>';
+    return;
+  }
+  ql.innerHTML=pending.map((m,idx)=>
+    '<div class="q-item">'
+    +'<div><div class="q-names">'+esc(m.p1)+' <span class="vs">vs</span> '+esc(m.p2)+'</div>'
+    +'<div class="q-round">'+getRoundName(m.roundIdx)+'</div></div>'
+    +'<span class="q-num">#'+(idx+1)+'</span></div>'
+  ).join('');
+}
+
+function renderBracket(){
+  const inner=document.getElementById('bracketInner');
+  let html='';
+  rounds.forEach((round,rIdx)=>{
+    html+='<div class="b-col"><div class="b-rname">'+getRoundName(rIdx)+'</div>';
+    round.forEach(m=>{
+      let cls='b-match';
+      if(m.isBye) cls+=' bye';
+      else if(m.status==='active') cls+=' active';
+      else if(m.status==='complete') cls+=' done';
+      const p1c=m.winner===m.p1?'win':(m.p1==='TBD'||m.p1==='—'?'tbd':'');
+      const p2c=m.winner===m.p2?'win':(m.p2==='TBD'||m.p2==='—'?'tbd':'');
+      html+='<div class="'+cls+'">'
+        +'<div class="b-p '+p1c+'">'+esc(m.p1)+'</div>'
+        +'<div class="b-p '+p2c+'">'+esc(m.p2)+'</div></div>';
+    });
+    html+='</div>';
+  });
+  inner.innerHTML=html;
+}
+
+function renderResults(){
+  const fin=rounds.length?rounds[rounds.length-1][0]:null;
+  const champEl=document.getElementById('champBanner');
+  if(fin && fin.status==='complete' && fin.winner){
+    champEl.innerHTML='<div class="champ">'
+      +'<span class="champ-trophy">🏆</span>'
+      +'<div class="champ-name">'+esc(fin.winner)+'</div>'
+      +'<div class="champ-sub">First Serve Champion · TopShots · June 21, 2026</div>'
+      +'</div><hr class="champ-divider">';
+  } else champEl.innerHTML='';
+
+  const listEl=document.getElementById('resultsList');
+  if(!completed.length){
+    listEl.innerHTML='<div class="empty-state">No matches wrapped yet.</div>';
+    return;
+  }
+  listEl.innerHTML=[...completed].reverse().map(m=>{
+    const loser=m.winner===m.p1?m.p2:m.p1;
+    const ww=m.winner===m.p1?m.p1Wins:m.p2Wins;
+    const lw=m.winner===m.p1?m.p2Wins:m.p1Wins;
+    return '<div class="r-item">'
+      +'<div><div class="r-winner">🏆 '+esc(m.winner)+'</div>'
+      +'<div class="r-loser">vs '+esc(loser)+'</div></div>'
+      +'<div class="r-meta"><div class="r-score">'+ww+'–'+lw+'</div>'
+      +'<div class="r-round">'+getRoundName(m.roundIdx)+'</div></div></div>';
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════
+function openModal(matchId){
+  const m=getMatch(matchId);
+  if(!m||m.status!=='active') return;
+  activeMatchId=matchId;
+  gameResults=[null,null,null,null,null];
+  const bestOf=getBestOf(m.roundIdx);
+  document.getElementById('mTitle').textContent=m.p1+' vs '+m.p2;
+  document.getElementById('mSub').textContent='Table '+m.tableNum+' · '+getRoundName(m.roundIdx)+' · Best of '+bestOf;
+  renderModalGames(m);
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+function renderModalGames(m){
+  const bestOf=getBestOf(m.roundIdx);
+  const winsNeeded=Math.ceil(bestOf/2);
+  const p1W=gameResults.filter(g=>g==='p1').length;
+  const p2W=gameResults.filter(g=>g==='p2').length;
+  const over=p1W===winsNeeded||p2W===winsNeeded;
+
+  let show;
+  if(over) show=p1W+p2W;
+  else show=Math.min(bestOf, Math.max(winsNeeded, p1W+p2W+1));
+
+  let html='';
+  for(let i=0;i<show;i++){
+    const g=gameResults[i];
+    const lbl=(i===bestOf-1)?('Game '+(i+1)+' — Decider'):('Game '+(i+1));
+    const decided=over&&(i>=p1W+p2W);
+    html+='<div class="g-block"><div class="g-label">'+lbl+'</div><div class="g-btns">'
+      +'<button class="g-btn '+(g==='p1'?'won':g==='p2'?'lost':'')+'" data-game="'+i+'" data-side="p1"'+(decided?' disabled':'')+'>'+esc(m.p1)+'</button>'
+      +'<button class="g-btn '+(g==='p2'?'won':g==='p1'?'lost':'')+'" data-game="'+i+'" data-side="p2"'+(decided?' disabled':'')+'>'+esc(m.p2)+'</button>'
+      +'</div></div>';
+  }
+  document.getElementById('mGames').innerHTML=html;
+
+  const banner=document.getElementById('mBanner');
+  const winnerEl=document.getElementById('mWinner');
+  const confirmB=document.getElementById('mConfirm');
+  if(over){
+    const winner=p1W===2?m.p1:m.p2;
+    winnerEl.textContent='🏆 '+winner+'  ('+Math.max(p1W,p2W)+'–'+Math.min(p1W,p2W)+')';
+    banner.style.display='block';
+    confirmB.disabled=false;
+  } else {
+    banner.style.display='none';
+    confirmB.disabled=true;
+  }
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.add('hidden');
+  activeMatchId=null;
+  gameResults=[null,null,null,null,null];
+}
+
+function confirmMatch(){
+  const m=getMatch(activeMatchId);
+  if(!m) return;
+  const bestOf=getBestOf(m.roundIdx);
+  const winsNeeded=Math.ceil(bestOf/2);
+  const p1W=gameResults.filter(g=>g==='p1').length;
+  const p2W=gameResults.filter(g=>g==='p2').length;
+  if(p1W!==winsNeeded&&p2W!==winsNeeded) return;
+
+  m.games=[...gameResults];
+  m.p1Wins=p1W; m.p2Wins=p2W;
+  m.winner=p1W===winsNeeded?m.p1:m.p2;
+  m.status='complete';
+
+  completed.push(m);
+  tables[m.tableNum]=null;
+  propagateWinner(m);
+  assignTables();
+  closeModal();
+  renderAll();
+
+  const fin=rounds[rounds.length-1];
+  if(fin&&fin[0]&&fin[0].status==='complete'){
+    phase='complete';
+    showTab('results');
+  }
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function showTab(tab){
+  const map={tables:'pg-tables',bracket:'pg-bracket',results:'pg-results'};
+  Object.values(map).forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById(map[tab]).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach((btn,i)=>{
+    btn.classList.toggle('active',['tables','bracket','results'][i]===tab);
+  });
+  renderAll();
+}
+
+// ══════════════════════════════════════════
+// EVENTS
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+
+  const ni=document.getElementById('nameInput');
+  const doAdd=()=>{ if(addPlayer(ni.value)){ ni.value=''; renderChips(); } };
+  document.getElementById('addBtn').onclick=doAdd;
+  ni.addEventListener('keydown',e=>{ if(e.key==='Enter') doAdd(); });
+
+  document.getElementById('bulkBtn').onclick=()=>{
+    const ta=document.getElementById('bulkInput');
+    ta.value.split('\n').forEach(n=>addPlayer(n));
+    ta.value='';
+    renderChips();
+  };
+
+  document.getElementById('shuffleBtn').onclick=shuffle;
+  document.getElementById('startBtn').onclick=startTournament;
+
+  document.getElementById('tableCount').addEventListener('input',()=>{
+    const v=parseInt(document.getElementById('tableCount').value,10);
+    numTables=(isNaN(v)||v<1)?1:v;
+    renderHeader();
+  });
+  renderHeader();
+
+  document.getElementById('chips').addEventListener('click',e=>{
+    const btn=e.target.closest('.chip-x');
+    if(btn) removePlayer(btn.dataset.remove);
+  });
+
+  document.getElementById('tablesGrid').addEventListener('click',e=>{
+    const card=e.target.closest('[data-open]');
+    if(card) openModal(card.dataset.open);
+  });
+
+  document.getElementById('mGames').addEventListener('click',e=>{
+    const btn=e.target.closest('.g-btn');
+    if(!btn||btn.disabled) return;
+    const idx=parseInt(btn.dataset.game);
+    const side=btn.dataset.side;
+    for(let i=idx+1;i<gameResults.length;i++) gameResults[i]=null;
+    gameResults[idx]=side;
+    renderModalGames(getMatch(activeMatchId));
+  });
+
+  document.getElementById('mCancel').onclick=closeModal;
+  document.getElementById('mConfirm').onclick=confirmMatch;
+
+  document.getElementById('overlay').addEventListener('click',e=>{
+    if(e.target.id==='overlay') closeModal();
+  });
+
+  document.getElementById('nav').addEventListener('click',e=>{
+    const btn=e.target.closest('.nav-btn');
+    if(btn) showTab(btn.dataset.tab);
+  });
+
+});
+</script>
+</body>
+</html>
